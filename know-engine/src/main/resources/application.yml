@@ -1,0 +1,125 @@
+server:
+  port: 8009
+
+spring:
+  application:
+    name: KnowEngine
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    url: jdbc:mysql://127.0.0.1:3306/know-engine?useUnicode=true&characterEncoding=UTF-8
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+      filters: stat,wall
+      connection-properties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: admin
+        login-password: admin
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  redis:
+    redisson:
+      config: |
+        singleServerConfig:
+          idleConnectionTimeout: 10000
+          connectTimeout: 10000
+          timeout: 3000
+          retryAttempts: 3
+          retryInterval: 1500
+          address: "redis://localhost:6379"
+          subscriptionConnectionMinimumIdleSize: 1
+          subscriptionConnectionPoolSize: 50
+          connectionMinimumIdleSize: 24
+          connectionPoolSize: 64
+          database: 0
+          dnsMonitoringInterval: 5000
+        threads: 16
+        nettyThreads: 32
+        codec: !<org.redisson.codec.JsonJacksonCodec> {}
+        transportMode: "NIO"
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: @dashscope.api.key@
+      model-name: qwen-max-latest
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      log-requests: true
+      log-responses: true
+    streaming-chat-model:
+      api-key: @dashscope.api.key@
+      model-name: qwen-max-latest
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      log-requests: true
+      log-responses: true
+#  community:
+#    neo4j:
+#      await-index-timeout: 300
+#      auth:
+#        uri: bolt://localhost:7687
+#        user: neo4j
+#        password: neo4j666
+
+#neo4j:
+#  uri: bolt://localhost:7687
+#  username: neo4j
+#  password: neo4j666
+
+elasticsearch:
+  host: http://127.0.0.1:9200
+  base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  model-name: text-embedding-v4
+  api-key: @dashscope.api.key@
+  dimensions: 1536
+
+minio:
+  url: http://localhost:9000 # 记得改成你自己的
+  accessKey: minioadmin # 记得改成你自己的
+  secretKey: minioadmin # 记得改成你自己的
+  bucketName: know-engine # 记得改成你自己的
+  endpoint: http://localhost:9000 # 记得改成你自己的
+
+# 文件解析服务配置
+file:
+  parse:
+    api:
+      url: http://localhost:8000 # 文档解析接口地址
+      connectTimeout: 60000      # 连接超时时间（毫秒）
+      responseTimeout: 600000    # 响应超时时间（毫秒），10分钟
+#
+## XXL-Job 配置
+xxl:
+  job:
+    admin:
+      addresses: http://127.0.0.1:8080/xxl-job-admin # xxl-job-admin 地址，记得改成你自己的
+    accessToken: default_token
+    executor:
+      appname: know-engine-executor # 执行器名称

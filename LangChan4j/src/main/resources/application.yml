@@ -1,0 +1,26 @@
+server:
+  port: 8022
+
+spring:
+  application:
+    name: LangChain4j
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/my?useUnicode=true&characterEncoding=UTF-8
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  ai:
+    dashscope:
+      api-key: sk-0a617f7194cc4a579c93818ba97a570b
+
+langchain4j:
+  openai:
+    chat-model:
+      api-key: sk-0a617f7194cc4a579c93818ba97a570b
+      model-name: qwen-max
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      log-requests: true
+      log-responses: true
+logging:
+  level:
+    cn.dubl.llm.llmentor: DEBUG

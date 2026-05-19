@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: llmentor
+  ai:
+    dashscope:
+      api-key: sk-0a617f7194cc4a579c93818ba97a570b
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: gemma3:1b
+    chat:
+      memory:
+        repository:
+          jdbc:
+            platform: mysql
+            initialization-mode: ALWAYS
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/my?useUnicode=true&characterEncoding=UTF-8
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+server:
+  port: 8080
+
+logging:
+  level:
+    cn.dubl.llm.llmentor: DEBUG

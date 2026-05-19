@@ -1,0 +1,33 @@
+### 知识文档分段接口调试
+··
+### 1. 文档分段 - 调用 MarkdownHeaderParentTextSplitter 进行切分
+POST http://localhost:8009/api/document/split/13
+Content-Type: application/x-www-form-urlencoded
+
+splitType=TITLE&chunkSize=500&overlap=50
+
+### 2. 文档分段 - 调用 RecursiveCharacterTextSplitter 进行切分
+POST http://localhost:8009/api/document/split/1
+Content-Type: application/x-www-form-urlencoded
+
+splitType=RECURSIVE_CHARACTER&chunkSize=500&overlap=50
+
+### 3. 文档分段 - 调用 RegexTextSplitter 进行切分
+POST http://localhost:8009/api/document/split/1
+Content-Type: application/x-www-form-urlencoded
+
+splitType=REGEX&chunkSize=500&regex=\n\n
+
+### 4. 文档分段 - 带标题层级参数
+POST http://localhost:8009/api/document/split/1
+Content-Type: application/x-www-form-urlencoded
+
+splitType=MARKDOWN_HEADER_PARENT&chunkSize=500&titleLevel=3
+
+### 5. 根据ID查询文档（检查状态）
+GET http://localhost:8009/api/document/1
+
+
+### 6. 接入es
+POST http://localhost:8009/know/engine/adder
+Content-Type: application/x-www-form-urlencoded

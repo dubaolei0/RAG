@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<packaging>pom</packaging>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.5.6</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>cn.dubl.llm</groupId>
+	<artifactId>llmentor</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>LLmentor</name>
+	<description>LLmentor</description>
+	<url/>
+
+	<properties>
+		<java.version>21</java.version>
+		<spring.ai.version>1.1.0</spring.ai.version>
+		<fastjson.version>2.0.43</fastjson.version>
+		<jackson.version>2.17.0</jackson.version>
+		<spring.ai.alibaba.version>1.1.2.0</spring.ai.alibaba.version>
+		<!-- 统一配置API Key ，记得改成你自己的-->
+		<dashscope.api.key>sk-0a617f7194cc4a579c93818ba97a570b</dashscope.api.key>
+	</properties>
+
+	<modules>
+		<module>springai</module>
+		<module>rag</module>
+		<module>agent/general-agent</module>
+		<module>agent/dodo-agent</module>
+		<module>know-engine</module>
+
+	</modules>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>com.alibaba.cloud.ai</groupId>
+				<artifactId>spring-ai-alibaba-bom</artifactId>
+				<version>${spring.ai.alibaba.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.ai</groupId>
+				<artifactId>spring-ai-bom</artifactId>
+				<version>${spring.ai.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<!-- Jackson BOM -->
+			<dependency>
+				<groupId>com.fasterxml.jackson</groupId>
+				<artifactId>jackson-bom</artifactId>
+				<version>${jackson.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
