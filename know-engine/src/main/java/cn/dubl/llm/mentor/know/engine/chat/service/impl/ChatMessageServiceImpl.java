@@ -79,6 +79,7 @@ public class ChatMessageServiceImpl extends ServiceImpl<ChatMessageMapper, ChatM
         message.setMessageId(messageId);
         message.setConversationId(conversationId);
         message.setType(ChatMessageType.ASSISTANT);
+        message.setContent(""); // 初始化为空字符串，后续通过updateContent更新
         message.setCreatedAt(LocalDateTime.now());
 
         this.save(message);

@@ -90,12 +90,12 @@ public class ChatController {
         final String finalConversationId;
         if (conversationId == null || conversationId.isBlank()) {
 
-            // 同步：先用 content 前 20 个字符作为临时标题，快速建会话
+            // 同步：先用 content 前 20 个字符作为临时标题，快速建会话，插入会话表数据
             String tempTitle = content.substring(0, Math.min(content.length(), 20));
             finalConversationId = chatConversationService.createConversation(userId, tempTitle);
             log.info("创建新会话: conversationId={}, tempTitle={}", finalConversationId, tempTitle);
 
-            // 异步：用虚拟线程调用 LLM 生成摘要标题，完成后回写到数据库
+            // 异步：用虚拟线程调用 LLM 生成摘要标题，完成后回写到数据库，更新会话表LLM生成的title字段
             Thread.ofVirtual().name("title-summary-" + finalConversationId).start(() -> {
                 try {
                     OpenAiChatModel titleChatModel = OpenAiChatModel.builder()
