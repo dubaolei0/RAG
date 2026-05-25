@@ -56,9 +56,9 @@ public class ProgressAwareContentAggregator implements ContentAggregator {
             progressCallback.accept("[PROGRESS]:正在排序筛选结果...");
             System.out.println("[PROGRESS]:正在排序筛选结果...");
         }
-
+       // 执行重排序（这里计算 rerankScore）
         List<Content> results = delegate.aggregate(queryToContents);
-
+        // 建引用信息（从 Content.Metadata 中提取 rerankScore）
         try {
             List<ChatMessage.RagReference> ragReferences = results.stream()
                     .collect(Collectors.toMap(
@@ -68,7 +68,7 @@ public class ProgressAwareContentAggregator implements ContentAggregator {
                     )).values().stream()
                     .map(content -> ReferenceUtil.getRagReference(content, RetrievalSource.HYBRID))
                     .collect(Collectors.toList());
-
+            // 回写到数据库 ← 关键步骤
             if (!CollectionUtils.isEmpty(ragReferences) && chatMessageService != null && chatMessageId != null) {
                 chatMessageService.updateRagReferences(chatMessageId, ragReferences);
             }
