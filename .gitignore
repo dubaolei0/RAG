@@ -31,3 +31,20 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Python ###
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+### Model Files ###
+*.onnx
+*.bin
+*.gguf
+*.pt
+*.pth
+*.safetensors
+know-engine/src/main/resources/model/
